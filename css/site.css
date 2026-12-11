@@ -1801,7 +1801,7 @@ section {
 
 .alumni-logos {
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 24px;
   align-items: center;
   margin-top: 18px;
@@ -1838,10 +1838,6 @@ section {
   .mentors-grid {
     grid-template-columns: 1fr;
   }
-
-  .alumni-logos {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 479px) {
@@ -1853,6 +1849,20 @@ section {
   .orbit-node {
     padding: 6px 10px;
     font-size: 12px;
+  }
+
+  /* 3 per row; six half-columns let the lone last logo sit centered */
+  .alumni-logos {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .alumni-logos li {
+    grid-column: span 2;
+  }
+
+  .alumni-logos li:last-child:nth-child(3n + 1) {
+    grid-column: 3 / span 2;
   }
 
   .alumni-logos img {
